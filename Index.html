@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Мой Сад</title>
+<style>
+:root{--green:#2d6a4f;--gl:#52b788;--gp:#d8f3dc;--acc:#f77f00;--bg:#f8fdf9;--card:#fff;--tx:#1b2e22;--mu:#6b8f71;--bd:#b7e4c7;--r:14px;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI','Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;}
+body{background:var(--bg);color:var(--tx);min-height:100vh;}
+header{background:var(--green);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.hrow{display:flex;align-items:center;gap:8px;}
+header h1{font-size:1.05rem;font-weight:700;flex:1;}
+#cnt{font-size:.7rem;opacity:.7;}
+.hsub{display:flex;gap:6px;margin-top:8px;align-items:center;}
+#searchBar{flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 10px;color:#fff;font-size:.88rem;outline:none;}
+#searchBar::placeholder{color:rgba(255,255,255,.65);}
+.hbtn{flex-shrink:0;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 10px;color:#fff;font-size:.82rem;cursor:pointer;white-space:nowrap;}
+#addBtn{background:var(--acc);border-color:var(--acc);font-weight:700;}
+.bnav{display:flex;background:#fff;border-bottom:2px solid var(--bd);position:sticky;top:62px;z-index:99;}
+.bnav-btn{flex:1;padding:10px 4px 9px;text-align:center;cursor:pointer;font-size:.72rem;font-weight:600;color:var(--mu);border-bottom:3px solid transparent;transition:all .2s;}
+.bnav-btn.active{color:var(--green);border-bottom-color:var(--green);}
+.bnav-btn span{display:block;font-size:1.2rem;margin-bottom:2px;}
+.page{display:none;}.page.active{display:block;}
+.costbar{background:#1e5438;color:#fff;padding:7px 16px;font-size:.88rem;display:flex;justify-content:space-between;align-items:center;}
+#totalCost{font-weight:700;}
+.cat-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--bd);}
+.cat-nav::-webkit-scrollbar{display:none;}
+.cb{flex-shrink:0;padding:5px 12px;border-radius:20px;border:1.5px solid var(--bd);background:#fff;color:var(--green);font-size:.78rem;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.cb.active,.cb:hover{background:var(--green);color:#fff;border-color:var(--green);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;padding:14px;}
+.pc{background:var(--card);border-radius:var(--r);box-shadow:0 2px 12px rgba(45,106,79,.10);overflow:hidden;cursor:pointer;transition:transform .18s;border:1px solid var(--bd);}
+.pc:hover{transform:translateY(-2px);}
+.pc .ni{width:100%;height:110px;background:var(--gp);display:flex;align-items:center;justify-content:center;font-size:2.6rem;}
+.pc img{width:100%;height:110px;object-fit:cover;}
+.pcb{padding:9px;}
+.pcn{font-weight:700;font-size:.88rem;line-height:1.25;}
+.pcl{font-size:.72rem;color:var(--mu);font-style:italic;margin-top:2px;}
+.tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+.tag{font-size:.65rem;padding:2px 7px;border-radius:10px;}
+.tg{background:var(--gp);color:var(--green);}
+.tz{background:#fff3cd;color:#856404;border:1px solid #ffc107;}
+.tq{background:#f0e6ff;color:#6b21a8;}
+.tp{background:#e0f0ff;color:#1a6fa8;}
+.tprice{background:#fff8e1;color:#e65100;}
+.empty{text-align:center;padding:50px 20px;color:var(--mu);}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-end;}
+.ov.open{display:flex;}
+.sh{background:#fff;border-radius:20px 20px 0 0;width:100%;max-height:94vh;overflow-y:auto;padding:0 0 30px;animation:su .28s ease;}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.hdl{width:38px;height:4px;background:#ccc;border-radius:2px;margin:11px auto 0;}
+.gw{position:relative;background:#000;}
+.gm{width:100%;height:230px;object-fit:cover;display:block;}
+.gne{width:100%;height:170px;background:var(--gp);display:flex;align-items:center;justify-content:center;font-size:4.5rem;}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.42);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.gnav.p{left:7px;}.gnav.n{right:7px;}
+.gdots{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;gap:5px;}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);}.dot.active{background:#fff;}
+.tr{display:flex;gap:7px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;}
+.tr::-webkit-scrollbar{display:none;}
+.th{width:56px;height:56px;object-fit:cover;border-radius:7px;cursor:pointer;border:2px solid transparent;flex-shrink:0;}
+.th.active{border-color:var(--green);}
+.db{padding:14px;}
+.dn{font-size:1.25rem;font-weight:800;}
+.dl{font-style:italic;color:var(--mu);margin-top:2px;font-size:.88rem;}
+.dtags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0;}
+.dtag{font-size:.76rem;padding:3px 10px;border-radius:12px;}
+.sec{margin-top:14px;}.sec h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin-bottom:5px;}
+.sec p{font-size:.92rem;line-height:1.6;}
+.br{display:flex;gap:9px;margin-top:18px;}
+.btn{flex:1;padding:11px;border-radius:10px;border:none;font-size:.88rem;font-weight:600;cursor:pointer;}
+.be{background:var(--green);color:#fff;}.bd2{background:#fee2e2;color:#dc2626;}.bc{background:#f1f5f9;color:var(--tx);}.bcopy{background:#e8f5e9;color:#2d6a4f;}
+.st{font-size:1.05rem;font-weight:700;padding:14px 16px 0;}
+.fb{padding:0 14px;}
+.fg{margin-top:12px;}
+.fg label{display:block;font-size:.78rem;font-weight:600;color:var(--mu);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em;}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:9px;font-size:.92rem;outline:none;color:var(--tx);background:#fff;}
+.fg textarea{resize:vertical;min-height:75px;}
+.pg{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:7px;}
+.pi{position:relative;width:76px;height:76px;}
+.pi img{width:100%;height:100%;object-fit:cover;border-radius:7px;border:2px solid var(--bd);}
+.pi.mp img{border-color:var(--green);}
+.pr{position:absolute;top:-5px;right:-5px;width:19px;height:19px;background:#dc2626;color:#fff;border:none;border-radius:50%;font-size:.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.pmb{position:absolute;bottom:2px;left:2px;background:var(--green);color:#fff;font-size:.52rem;padding:1px 3px;border-radius:3px;}
+.psm{position:absolute;bottom:2px;right:2px;background:rgba(0,0,0,.5);color:#fff;font-size:.52rem;padding:1px 3px;border-radius:3px;cursor:pointer;border:none;}
+.apb{width:76px;height:76px;background:var(--gp);border:2px dashed var(--gl);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--green);font-size:.68rem;gap:1px;}
+.apb span{font-size:1.4rem;}
+#fi,#fiCamera{position:absolute;left:-9999px;opacity:0;width:1px;height:1px;}
+.bs{width:100%;margin-top:18px;padding:13px;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:.97rem;font-weight:700;cursor:pointer;}
+.bx{width:100%;margin-top:7px;padding:11px;background:#f1f5f9;color:var(--tx);border:none;border-radius:11px;font-size:.92rem;cursor:pointer;}
+.cfb{padding:22px 14px;text-align:center;}
+.cfb p{font-size:.97rem;margin-bottom:18px;}
+.cfbs{display:flex;gap:9px;}
+#aiInfo{display:none;margin-top:10px;padding:10px 12px;background:#f0faf4;border:1px solid var(--bd);border-radius:10px;font-size:.88rem;line-height:1.6;}
+/* CALENDAR */
+.cal-wrap{padding:14px;}
+.stabs{display:flex;background:#fff;border-bottom:2px solid var(--bd);margin:-14px -14px 14px;overflow-x:auto;scrollbar-width:none;}
+.stabs::-webkit-scrollbar{display:none;}
+.stab{flex:1;min-width:70px;padding:10px 4px;text-align:center;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--mu);border-bottom:3px solid transparent;white-space:nowrap;}
+.stab.active{color:var(--green);border-bottom-color:var(--green);}
+.stab span{display:block;font-size:1.2rem;margin-bottom:2px;}
+.mstrip{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none;}
+.mstrip::-webkit-scrollbar{display:none;}
+.mbtn{flex-shrink:0;padding:5px 13px;border-radius:20px;border:1.5px solid var(--bd);background:#fff;color:var(--green);font-size:.78rem;cursor:pointer;transition:all .2s;}
+.mbtn.active,.mbtn:hover{background:var(--green);color:#fff;border-color:var(--green);}
+.sbanner{border-radius:14px;padding:14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.sbanner.spring{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);}
+.sbanner.summer{background:linear-gradient(135deg,#fff9c4,#fffde7);}
+.sbanner.autumn{background:linear-gradient(135deg,#fff3e0,#fbe9e7);}
+.sbanner.winter{background:linear-gradient(135deg,#e3f2fd,#ede7f6);}
+.sbanner-icon{font-size:2.2rem;}.sbanner-text h2{font-size:1rem;font-weight:800;}.sbanner-text p{font-size:.78rem;color:var(--mu);margin-top:2px;}
+.progress-wrap{background:#fff;border-radius:12px;border:1px solid var(--bd);padding:12px 14px;margin-bottom:14px;}
+.progress-title{font-size:.8rem;font-weight:700;color:var(--mu);margin-bottom:7px;}
+.progress-bar-bg{background:#f0f0f0;border-radius:10px;height:9px;overflow:hidden;}
+.progress-bar{background:var(--green);height:9px;border-radius:10px;transition:width .4s;}
+.progress-label{font-size:.73rem;color:var(--mu);margin-top:4px;text-align:right;}
+.task-group{margin-bottom:16px;}
+.tg-title{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:7px;display:flex;align-items:center;gap:5px;}
+.task-card{background:#fff;border-radius:11px;border:1px solid var(--bd);padding:11px 13px;margin-bottom:7px;display:flex;gap:10px;align-items:flex-start;}
+.task-card.done{opacity:.5;}
+.task-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:1px;transition:all .2s;}
+.task-check.checked{background:var(--green);border-color:var(--green);color:#fff;}
+.task-body{flex:1;}.task-name{font-weight:700;font-size:.88rem;}.task-sub{font-size:.76rem;color:var(--mu);margin-top:3px;line-height:1.5;}
+.task-plants{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.task-plant{font-size:.66rem;background:var(--gp);color:var(--green);padding:2px 8px;border-radius:10px;}
+.badge{font-size:.63rem;padding:2px 6px;border-radius:8px;margin-left:5px;font-weight:700;}
+.badge.high{background:#fee2e2;color:#dc2626;}.badge.med{background:#fff3cd;color:#856404;}.badge.low{background:#f0faf4;color:#2d6a4f;}
+/* MAP */
+.map-page{display:flex;flex-direction:column;height:calc(100vh - 130px);}
+.map-toolbar{display:flex;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--bd);align-items:center;flex-wrap:wrap;}
+.map-toolbar-title{font-size:.82rem;font-weight:700;color:var(--tx);flex:1;}
+.mtbtn{padding:7px 13px;border-radius:9px;border:1.5px solid var(--bd);background:#fff;color:var(--green);font-size:.78rem;cursor:pointer;font-weight:600;white-space:nowrap;transition:all .2s;}
+.mtbtn.active{background:var(--acc);color:#fff;border-color:var(--acc);}
+.mtbtn.danger{background:#fee2e2;color:#dc2626;border-color:#fca5a5;}
+.map-hint{background:#fffde7;border-bottom:1px solid #ffc107;padding:8px 14px;font-size:.78rem;color:#856404;}
+.map-container{flex:1;position:relative;overflow:hidden;background:#e8f4ea;}
+#mapCanvas{display:block;width:100%;height:100%;}
+.map-no-photo{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;color:var(--mu);}
+.map-no-photo div{font-size:3.5rem;}
+.map-no-photo p{font-size:.9rem;text-align:center;line-height:1.6;}
+.upload-map-btn{padding:12px 24px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:.95rem;font-weight:700;cursor:pointer;}
+#mapFileInput{display:none;}
+.map-popup{position:absolute;background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.2);padding:12px 14px;min-width:180px;max-width:240px;z-index:50;border:1px solid var(--bd);}
+.map-popup-name{font-weight:700;font-size:.92rem;}
+.map-popup-latin{font-size:.74rem;color:var(--mu);font-style:italic;margin-top:2px;}
+.map-popup-btns{display:flex;gap:8px;margin-top:10px;}
+.map-popup-btn{flex:1;padding:7px;border-radius:8px;border:none;font-size:.78rem;font-weight:600;cursor:pointer;}
+.map-popup-open{background:var(--green);color:#fff;}
+.map-popup-del{background:#fee2e2;color:#dc2626;}
+.marker-sel-list{max-height:55vh;overflow-y:auto;padding:0 14px;}
+.msl-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd);cursor:pointer;}
+.msl-item:last-child{border-bottom:none;}
+.msl-icon{width:36px;height:36px;background:var(--gp);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.msl-name{font-weight:600;font-size:.88rem;}
+.msl-sub{font-size:.72rem;color:var(--mu);}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:#fff;border-top:1px solid var(--bd);}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--mu);}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><span style="font-size:1.3rem">🌿</span><h1>Мой Сад · Бархатная Роща 92</h1><span id="cnt"></span></div>
+  <div class="hsub" id="catalogSearch">
+    <input type="text" id="searchBar" placeholder="🔍 Поиск...">
+    <button class="hbtn" id="sortBtn">А→Я</button>
+    <button class="hbtn" id="exportBtn">💾</button>
+    <label class="hbtn">📂<input type="file" id="importFile" accept=".json" style="display:none"></label>
+    <button class="hbtn" id="addBtn">＋ Добавить</button>
+  </div>
+</header>
+<nav class="bnav">
+  <div class="bnav-btn active" id="navCatalog"><span>🌿</span>Каталог</div>
+  <div class="bnav-btn" id="navCalendar"><span>🗓️</span>Календарь</div>
+  <div class="bnav-btn" id="navMap"><span>🗺️</span>Схема</div>
+</nav>
+<div class="page active" id="pageCatalog">
+  <div class="costbar"><span>💰 Стоимость сада</span><span id="totalCost">не указана</span></div>
+  <nav class="cat-nav" id="catNav"></nav>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emp" style="display:none"><div style="font-size:3rem;margin-bottom:10px">🌱</div><p>Ничего не найдено</p></div>
+</div>
+<div class="page" id="pageCalendar">
+  <div class="cal-wrap">
+    <div class="stabs" id="calStabs"></div>
+    <div class="mstrip" id="calMstrip"></div>
+    <div id="calContent"></div>
+  </div>
+</div>
+<div class="page" id="pageMap">
+  <div class="map-page">
+    <div class="map-toolbar">
+      <span class="map-toolbar-title">🗺️ Схема участка</span>
+      <button class="mtbtn" id="btnEditMode">✏️ Разместить</button>
+      <button class="mtbtn" id="btnLoadPhoto">📷 Фото</button>
+      <button class="mtbtn danger" id="btnClearMarkers" style="display:none">🗑 Удалить метку</button>
+      <label style="display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--mu);flex-shrink:0;">
+        🔵<input type="range" id="markerSize" min="6" max="28" value="16" style="width:70px;accent-color:var(--green);">
+      </label>
+      <input type="file" id="mapFileInput" accept="image/*">
+    </div>
+    <div class="map-hint" id="mapHint" style="display:none">👆 Нажмите на фото чтобы разместить растение</div>
+    <div class="map-container" id="mapContainer">
+      <div class="map-no-photo" id="mapNoPhoto">
+        <div>🗺️</div>
+        <p>Загрузите фото или план<br>вашего участка</p>
+        <button class="upload-map-btn" id="btnUploadFirst">📷 Загрузить фото участка</button>
+      </div>
+      <canvas id="mapCanvas" style="display:none"></canvas>
+      <div id="mapPopup" class="map-popup" style="display:none"></div>
+    </div>
+    <div class="map-legend" id="mapLegend"></div>
+  </div>
+</div>
+
+<div class="ov" id="ovD"><div class="sh"><div class="hdl"></div><div id="dc"></div></div></div>
+<div class="ov" id="ovF">
+  <div class="sh"><div class="hdl"></div>
+    <div class="st" id="ft">Новое растение</div>
+    <div class="fb">
+      <div class="fg"><label>Название</label><input id="fN"></div>
+      <div class="fg"><label>Сорт</label><input id="fS" placeholder="необязательно"></div>
+      <div class="fg"><label>Латинское название</label><input id="fL"></div>
+      <div class="fg"><label>Категория</label><select id="fC"></select></div>
+      <div class="fg"><label>Количество</label><input id="fQ" type="number" min="1"></div>
+      <div class="fg"><label>Потенциальная стоимость (за 1 шт., руб.)</label><input id="fP" type="number" min="0" placeholder="0"></div>
+      <div class="fg"><label>Зона зимостойкости</label>
+        <select id="fZ"><option value="">— не указана —</option>
+          <option>Зона 1 (до −51°C)</option><option>Зона 2 (до −45°C)</option><option>Зона 3 (до −40°C)</option>
+          <option>Зона 4 (до −34°C)</option><option>Зона 5 (до −29°C)</option><option>Зона 6 (до −23°C)</option>
+          <option>Зона 7 (до −18°C)</option><option>Зона 8 (до −12°C)</option><option>Зона 9 (до −7°C)</option>
+          <option>Зона 10 (до −1°C)</option><option>Зона 11 (выше −1°C)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Описание</label><textarea id="fD"></textarea></div>
+      <div class="fg"><label>Уход</label><textarea id="fCa"></textarea></div>
+      <div class="fg"><label>Подкормка</label><textarea id="fFd"></textarea></div>
+      <div class="fg"><label>Фото</label>
+        <div>
+          <div class="pg" id="pg"></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="apb" id="addPhotoBtn"><span>📷</span>Добавить</button>
+            <button type="button" class="apb" id="takePhotoBtn"><span>📸</span>Снять</button>
+          </div>
+          <input type="file" id="fi" accept="image/*" multiple>
+          <input type="file" id="fiCamera" accept="image/*" capture="environment">
+        </div>
+        <div id="aiInfo"></div>
+      </div>
+      <button class="bs" id="sv">💾 Сохранить</button>
+      <button class="bx" id="cx">Отмена</button>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ovMarker">
+  <div class="sh"><div class="hdl"></div>
+    <div class="st">Выберите растение</div>
+    <div class="marker-sel-list" id="markerSelList"></div>
+  </div>
+</div>
+<div class="ov" id="ovC">
+  <div class="sh"><div class="hdl"></div>
+    <div class="cfb"><p>Удалить растение из каталога?</p>
+      <div class="cfbs"><button class="btn bc" id="cNo">Нет</button><button class="btn bd2" id="cYes">Удалить</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.onload=function(){
+
+/* ── HELPERS ── */
+var CATS=[
+  {id:'evergreen',label:'🌲 Вечнозелёные',icon:'🌲'},
+  {id:'deciduous',label:'🍂 Листопадные деревья',icon:'🍂'},
+  {id:'shrubs',label:'🌿 Кустарники',icon:'🌿'},
+  {id:'flowers',label:'🌸 Цветы',icon:'🌸'},
+  {id:'veggies',label:'🥦 Овощи и зелень',icon:'🥦'},
+  {id:'herbs',label:'🌱 Травы',icon:'🌱'},
+  {id:'fruittree',label:'🍎 Плодовые деревья',icon:'🍎'},
+  {id:'fruitbush',label:'🫐 Плодовые кустарники',icon:'🫐'}
+];
+var MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var SEASONS=[
+  {id:'spring',label:'Весна',icon:'🌱',months:[2,3,4],cls:'spring',desc:'Март–Май: пробуждение, посадка, первые подкормки'},
+  {id:'summer',label:'Лето',icon:'☀️',months:[5,6,7],cls:'summer',desc:'Июнь–Август: активный рост, полив, защита'},
+  {id:'autumn',label:'Осень',icon:'🍂',months:[8,9,10],cls:'autumn',desc:'Сентябрь–Ноябрь: подготовка к зиме, обрезка'},
+  {id:'winter',label:'Зима',icon:'❄️',months:[11,0,1],cls:'winter',desc:'Декабрь–Февраль: укрытие, планирование'}
+];
+var TYPE_META={
+  water:{icon:'💧',label:'Полив'},
+  feed:{icon:'🌾',label:'Подкормка'},
+  prune:{icon:'✂️',label:'Обрезка'},
+  cover:{icon:'🧣',label:'Укрытие / Раскрытие'},
+  plant:{icon:'🌱',label:'Посадка и пересадка'}
+};
+var CAL_TASKS=[
+  {id:'s1',months:[2],season:'spring',type:'cover',priority:'high',name:'Снятие зимних укрытий',sub:'Постепенно снимать при устойчивом плюсе.',plants:['Розы','Клематис','Рododendron','Азалия','Буксус']},
+  {id:'s2',months:[2],season:'spring',type:'prune',priority:'high',name:'Санитарная обрезка',sub:'Удалить сухие и сломанные ветви до распускания почек.',plants:['Яблоня','Груша','Вишня','Смородина','Малина']},
+  {id:'s3',months:[2],season:'spring',type:'water',priority:'med',name:'Первый полив после зимы',sub:'Обильный полив влаголюбивых культур при оттаивании почвы.',plants:['Голубика','Черника','Гортензия','Калина']},
+  {id:'s4',months:[2],season:'spring',type:'feed',priority:'high',name:'Азотная подкормка плодовых',sub:'Мочевина 300 г на дерево под корень после таяния снега.',plants:['Яблоня','Груша','Вишня','Ирга']},
+  {id:'s5',months:[3],season:'spring',type:'feed',priority:'high',name:'Подкормка ягодных кустарников',sub:'Мочевина 40 г. Голубике — сульфат аммония.',plants:['Смородина','Крыжовник','Малина','Жимолость']},
+  {id:'s6',months:[3],season:'spring',type:'feed',priority:'high',name:'Кислые удобрения для вересковых',sub:'Сульфат аммония, подкисление почвы.',plants:['Рododendron','Азалия','Голубика','Черника','Клюква']},
+  {id:'s7',months:[3],season:'spring',type:'prune',priority:'med',name:'Обрезка роз и гортензий',sub:'Розы: на 3–5 почек. Гортензия метельчатая: на 2–3 почки.',plants:['Роза','Гортензия метельчатая']},
+  {id:'s8',months:[3],season:'spring',type:'feed',priority:'med',name:'Подкормка хвойных',sub:'Специальное удобрение для хвойных (без хлора).',plants:['Туя','Ель','Сосна','Пихта','Тис']},
+  {id:'s9',months:[4],season:'spring',type:'feed',priority:'high',name:'Подкормка цветов перед бутонизацией',sub:'Азот+фосфор для многолетников.',plants:['Пион','Ирис','Лилия','Клематис','Флокс']},
+  {id:'s10',months:[4],season:'spring',type:'plant',priority:'high',name:'Деление многолетников',sub:'Лучшее время для деления пионов, хост, лилейников.',plants:['Пион','Ирис','Хоста','Лилейник']},
+  {id:'s11',months:[4],season:'spring',type:'water',priority:'high',name:'Регулярный полив клубники',sub:'Полив под корень, мульчирование соломой.',plants:['Клубника','Земляника']},
+  {id:'su1',months:[5],season:'summer',type:'water',priority:'high',name:'Интенсивный полив плодовых в жару',sub:'В период налива плодов — 2–3 раза в неделю.',plants:['Яблоня','Груша','Вишня']},
+  {id:'su2',months:[5],season:'summer',type:'feed',priority:'high',name:'Подкормка ягодников',sub:'Нитроаммофоска в период налива ягод.',plants:['Смородина','Крыжовник','Малина','Голубика']},
+  {id:'su3',months:[5],season:'summer',type:'water',priority:'high',name:'Ежедневный полив голубики',sub:'Поддерживать кислую влажную среду.',plants:['Голубика','Черника','Клюква']},
+  {id:'su4',months:[5],season:'summer',type:'feed',priority:'med',name:'Подкормка цветов калием',sub:'Калий+фосфор для продления цветения.',plants:['Пион','Роза','Клематис','Гортензия']},
+  {id:'su5',months:[6],season:'summer',type:'prune',priority:'med',name:'Обрезка малины после плодоношения',sub:'Вырезать под корень двулетние побеги.',plants:['Малина']},
+  {id:'su6',months:[6],season:'summer',type:'water',priority:'high',name:'Полив рododendronов',sub:'Мягкая или дождевая вода. Не допускать пересыхания.',plants:['Рododendron','Азалия']},
+  {id:'su7',months:[6],season:'summer',type:'prune',priority:'low',name:'Стрижка хвойных и буксуса',sub:'Последняя формирующая стрижка — до конца июля.',plants:['Туя Смарагд','Туя Даника','Буксус']},
+  {id:'su8',months:[7],season:'summer',type:'feed',priority:'high',name:'Фосфорно-калийная подкормка',sub:'Суперфосфат + сульфат калия для созревания плодов.',plants:['Яблоня','Груша','Вишня','Ирга']},
+  {id:'su9',months:[7],season:'summer',type:'water',priority:'high',name:'Полив клубники после плодоношения',sub:'Для закладки почек следующего года.',plants:['Клубника','Земляника']},
+  {id:'a1',months:[8],season:'autumn',type:'feed',priority:'high',name:'Осенняя фосфорно-калийная подкормка',sub:'Суперфосфат 40 г + сульфат калия 30 г. Азот исключить!',plants:['Яблоня','Груша','Вишня','Смородина','Малина']},
+  {id:'a2',months:[8],season:'autumn',type:'prune',priority:'high',name:'Обрезка малины и смородины',sub:'Смородина: ветви старше 4 лет. Малина: двулетние.',plants:['Малина','Смородина чёрная','Смородина красная']},
+  {id:'a3',months:[8],season:'autumn',type:'plant',priority:'high',name:'Посадка луковичных',sub:'Тюльпаны, безвременник, подснежники — в сентябре.',plants:['Тюльпан','Безвременник','Подснежник']},
+  {id:'a4',months:[9],season:'autumn',type:'water',priority:'med',name:'Влагозарядный полив',sub:'50–100 л на дерево до промерзания почвы.',plants:['Яблоня','Груша','Вишня','Голубика','Гортензия']},
+  {id:'a5',months:[9],season:'autumn',type:'cover',priority:'high',name:'Укрытие роз',sub:'После первых заморозков: окучить, укрыть лапником.',plants:['Роза']},
+  {id:'a6',months:[9],season:'autumn',type:'cover',priority:'high',name:'Укрытие рododendronов',sub:'Мульча торфом 10–15 см. Лапник поверх.',plants:['Рododendron','Азалия']},
+  {id:'a7',months:[9],season:'autumn',type:'prune',priority:'med',name:'Санитарная обрезка и побелка',sub:'Удаление сухих ветвей. Побелка штамбов.',plants:['Яблоня','Груша','Вишня','Калина']},
+  {id:'a8',months:[10],season:'autumn',type:'cover',priority:'high',name:'Укрытие клематиса и глицинии',sub:'Снять с опор, уложить, укрыть лапником.',plants:['Клематис','Глициния']},
+  {id:'a9',months:[10],season:'autumn',type:'cover',priority:'high',name:'Укрытие клубники',sub:'После обрезки листьев укрыть агроволокном.',plants:['Клубника','Земляника']},
+  {id:'a10',months:[10],season:'autumn',type:'cover',priority:'high',name:'Пригибание малины на зиму',sub:'Связать побеги и пригнуть к земле.',plants:['Малина']},
+  {id:'w1',months:[11],season:'winter',type:'cover',priority:'high',name:'Проверка зимних укрытий',sub:'Осмотреть укрытия, при необходимости усилить.',plants:['Роза','Рododendron','Клематис','Азалия']},
+  {id:'w2',months:[11],season:'winter',type:'water',priority:'low',name:'Отряхивание снега с хвойных',sub:'После снегопадов стряхивать снег с ветвей.',plants:['Туя','Ель','Буксус','Пихта']},
+  {id:'w3',months:[0],season:'winter',type:'plant',priority:'low',name:'Планирование сезона',sub:'Заказ новых сортов, ревизия инструментов.',plants:['Весь сад']},
+  {id:'w4',months:[0],season:'winter',type:'prune',priority:'med',name:'Зимняя обрезка плодовых',sub:'При -5°C и выше — формирующая обрезка.',plants:['Яблоня','Груша']},
+  {id:'w5',months:[1],season:'winter',type:'cover',priority:'high',name:'Защита стволов от ожогов',sub:'Побелка или обвязка стволов в феврале.',plants:['Яблоня','Груша','Вишня']},
+  {id:'w6',months:[1],season:'winter',type:'feed',priority:'low',name:'Закупка удобрений на сезон',sub:'Мочевина, суперфосфат, калий, удобрения для хвойных.',plants:['Весь сад']}
+];
+
+function clabel(id){for(var i=0;i<CATS.length;i++){if(CATS[i].id===id)return CATS[i].label;}return id;}
+function cicon(id){for(var i=0;i<CATS.length;i++){if(CATS[i].id===id)return CATS[i].icon;}return '🌿';}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2);}
+
+/* ── STORAGE ── */
+var SK='gardenMain', MK='gardenMapMain';
+var OLD_SK=['gp4','gp5','gp6','gp7','gp8','gardenPlants','gardenPlants2','gardenPlants3'];
+var OLD_MK=['mapState5','mapState6','mapState7','mapState8'];
+
+/* IndexedDB для фото схемы */
+var idb=null;
+function openIDB(cb){
+  if(idb){cb(idb);return;}
+  var req=indexedDB.open('gardenDB',1);
+  req.onupgradeneeded=function(e){e.target.result.createObjectStore('mapPhoto');};
+  req.onsuccess=function(e){idb=e.target.result;cb(idb);};
+  req.onerror=function(){cb(null);};
+}
+function saveMapPhoto(data,cb){
+  openIDB(function(db){
+    if(!db){if(cb)cb(false);return;}
+    var tx=db.transaction('mapPhoto','readwrite');
+    tx.objectStore('mapPhoto').put(data,'photo');
+    tx.oncomplete=function(){if(cb)cb(true);};
+    tx.onerror=function(){if(cb)cb(false);};
+  });
+}
+function loadMapPhoto(cb){
+  openIDB(function(db){
+    if(!db){cb(null);return;}
+    var tx=db.transaction('mapPhoto','readonly');
+    var req=tx.objectStore('mapPhoto').get('photo');
+    req.onsuccess=function(){cb(req.result||null);};
+    req.onerror=function(){cb(null);};
+  });
+}
+
+function migrateData(){
+  try{var d=localStorage.getItem(SK);if(d){var p=JSON.parse(d);if(Array.isArray(p)&&p.length>0)return p;}}catch(e){}
+  for(var i=0;i<OLD_SK.length;i++){
+    try{var d=localStorage.getItem(OLD_SK[i]);if(d){var p=JSON.parse(d);if(Array.isArray(p)&&p.length>0){localStorage.setItem(SK,JSON.stringify(p));return p;}}}catch(e){}
+  }
+  return null;
+}
+function migrateMapData(){
+  try{var d=localStorage.getItem(MK);if(d){var m=JSON.parse(d);if(m)return m;}}catch(e){}
+  for(var i=0;i<OLD_MK.length;i++){
+    try{var d=localStorage.getItem(OLD_MK[i]);if(d){var m=JSON.parse(d);if(m){localStorage.setItem(MK,JSON.stringify({markers:m.markers||[]}));return m;}}}catch(e){}
+  }
+  return null;
+}
+
+function seedPlants(){
+  var RAW=[
+   ['ирга','','Amelanchier','fruittree',1,'Зона 3 (до −40°C)','Листопадное дерево/кустарник.','Засухоустойчива. Обрезка весной.','Весна: мочевина. Осень: суперфосфат+калий.'],
+   ['яблоня','','Malus domestica','fruittree',1,'Зона 3 (до −40°C)','Плодовое дерево. Плоды с июля по октябрь.','Полив 2–3 раза/мес. Обрезка весной.','Апрель: мочевина 300 г. Август: суперфосфат+калий.'],
+   ['груша','','Pyrus communis','fruittree',1,'Зона 4 (до −34°C)','Плодовое дерево.','Полив регулярный. Обрезка весной.','Весна: мочевина. Осень: суперфосфат+калий.'],
+   ['вишня','','Prunus cerasus','fruittree',1,'Зона 4 (до −34°C)','Небольшое дерево, кисло-сладкие ягоды.','Полив умеренный. Обрезка весной.','Весна: мочевина. После плодоношения: суперфосфат+калий.'],
+   ['голубика','','Vaccinium corymbosum','fruitbush',1,'Зона 3 (до −40°C)','Кустарник. Кислая почва pH 4–5.','Обильный полив, мульчирование хвоей.','Только кислые удобрения.'],
+   ['малина','','Rubus idaeus','fruitbush',4,'Зона 3 (до −40°C)','4 куста. Плодоносит на двулетних побегах.','Подвязка к шпалере.','Весна: мочевина. Осень: суперфосфат+калий.'],
+   ['клубника','','Fragaria × ananassa','veggies',30,'Зона 4 (до −34°C)','Травянистый многолетник. 30 кустов.','Полив под корень. Укрытие на зиму.','Весна: аммиачная селитра. Осень: суперфосфат+калий.']
+  ];
+  var a=[];
+  for(var i=0;i<RAW.length;i++){
+    var r=RAW[i];
+    a.push({id:uid(),name:r[0],sort:r[1],latin:r[2],cat:r[3],qty:r[4]||1,price:0,zone:r[5],desc:r[6],care:r[7],feed:r[8],photos:[]});
+  }
+  return a;
+}
+
+var plants=migrateData();
+if(!plants||!Array.isArray(plants)||plants.length===0){
+  plants=seedPlants();
+  try{localStorage.setItem(SK,JSON.stringify(plants));}catch(e){}
+}
+function save(){try{localStorage.setItem(SK,JSON.stringify(plants));}catch(e){}}
+
+var mapMarkers=[];
+var _ml=migrateMapData();
+if(_ml){mapMarkers=_ml.markers||[];}
+function saveMap(){try{localStorage.setItem(MK,JSON.stringify({markers:mapMarkers}));}catch(e){}}
+
+function exportData(){
+  var data={version:1,exported:new Date().toISOString(),plants:plants,mapMarkers:mapMarkers};
+  var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='sad-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+function importData(file){
+  var r=new FileReader();
+  r.onload=function(ev){
+    try{
+      var data=JSON.parse(ev.target.result);
+      if(data.plants&&Array.isArray(data.plants)&&data.plants.length>0){
+        if(!confirm('Импортировать '+data.plants.length+' растений?'))return;
+        plants=data.plants;save();
+        if(data.mapMarkers)mapMarkers=data.mapMarkers;
+        saveMap();buildNav();render();updateTotalCost();
+        alert('Импорт выполнен! '+plants.length+' растений.');
+      }else{alert('Файл не содержит данных.');}
+    }catch(e){alert('Ошибка: '+e.message);}
+  };
+  r.readAsText(file);
+}
+
+/* ── STATE ── */
+var cur='all',q='',eid=null,pdel=null,fps=[],dpi=0,sortAZ=true;
+var calDone={},calSeason=0,calMonth=2;
+var mapPhoto=null,mapEditMode=false,pendingMarkerPos=null,activeMarkerId=null,mapImg=null;
+var dragMk=null,dragOffX=0,dragOffY=0,isDragging=false;
+
+var now=new Date(),curM=now.getMonth();
+for(var _si=0;_si<SEASONS.length;_si++){if(SEASONS[_si].months.indexOf(curM)>=0){calSeason=_si;break;}}
+calMonth=SEASONS[calSeason].months[0];
+
+/* ── PAGE SWITCH ── */
+function switchPage(pg){
+  document.getElementById('pageCatalog').classList.toggle('active',pg==='catalog');
+  document.getElementById('pageCalendar').classList.toggle('active',pg==='calendar');
+  document.getElementById('pageMap').classList.toggle('active',pg==='map');
+  document.getElementById('navCatalog').classList.toggle('active',pg==='catalog');
+  document.getElementById('navCalendar').classList.toggle('active',pg==='calendar');
+  document.getElementById('navMap').classList.toggle('active',pg==='map');
+  document.getElementById('catalogSearch').style.display=pg==='catalog'?'':'none';
+  if(pg==='calendar')buildCalendar();
+  if(pg==='map')setTimeout(drawMap,50);
+}
+document.getElementById('navCatalog').onclick=function(){switchPage('catalog');};
+document.getElementById('navCalendar').onclick=function(){switchPage('calendar');};
+document.getElementById('navMap').onclick=function(){switchPage('map');};
+
+/* ── CATALOG ── */
+function updateTotalCost(){
+  var t=0;
+  for(var i=0;i<plants.length;i++)t+=(plants[i].qty||1)*(plants[i].price||0);
+  document.getElementById('totalCost').textContent=t>0?t.toLocaleString('ru-RU')+' ₽':'не указана';
+}
+function buildNav(){
+  var nav=document.getElementById('catNav'),used={};
+  for(var i=0;i<plants.length;i++)used[plants[i].cat]=true;
+  var h='<button class="cb '+(cur==='all'?'active':'')+'" data-id="all">🌿 Все ('+plants.length+')</button>';
+  for(var j=0;j<CATS.length;j++){
+    if(!used[CATS[j].id])continue;
+    var n=0;for(var k=0;k<plants.length;k++){if(plants[k].cat===CATS[j].id)n++;}
+    h+='<button class="cb '+(cur===CATS[j].id?'active':'')+'" data-id="'+CATS[j].id+'">'+CATS[j].label+' ('+n+')</button>';
+  }
+  nav.innerHTML=h;
+  nav.querySelectorAll('.cb').forEach(function(b){b.onclick=function(){cur=b.dataset.id;buildNav();render();};});
+}
+function buildCatSel(){
+  var h='';for(var i=0;i<CATS.length;i++)h+='<option value="'+CATS[i].id+'">'+CATS[i].label+'</option>';
+  document.getElementById('fC').innerHTML=h;
+}
+function render(){
+  var grid=document.getElementById('grid'),emp=document.getElementById('emp'),list=[];
+  for(var i=0;i<plants.length;i++){
+    var p=plants[i];
+    if((cur==='all'||p.cat===cur)&&(!q||[p.name,p.sort,p.latin].some(function(s){return (s||'').toLowerCase().indexOf(q)>=0;})))
+      list.push(p);
+  }
+  if(sortAZ)list.sort(function(a,b){return a.name.localeCompare(b.name,'ru');});
+  else list.sort(function(a,b){return b.name.localeCompare(a.name,'ru');});
+  document.getElementById('cnt').textContent=plants.length+' растений';
+  if(!list.length){grid.innerHTML='';emp.style.display='';return;}
+  emp.style.display='none';
+  var h='';
+  for(var i=0;i<list.length;i++){
+    var p=list[i];
+    var img=p.photos&&p.photos.length?'<img src="'+p.photos[0]+'" alt="">':'<div class="ni">'+cicon(p.cat)+'</div>';
+    var nm=p.name+(p.sort?' <span style="font-weight:400;font-size:.78rem;color:var(--mu)">'+p.sort+'</span>':'');
+    var tgs='<span class="tag tg">'+clabel(p.cat)+'</span>';
+    if(p.zone)tgs+='<span class="tag tz">❄️'+p.zone.replace('Зона ','З.')+'</span>';
+    if(p.qty)tgs+='<span class="tag tq">x'+p.qty+'</span>';
+    if(p.photos&&p.photos.length>1)tgs+='<span class="tag tp">📷'+p.photos.length+'</span>';
+    if(p.price)tgs+='<span class="tag tprice">💰'+((p.qty||1)*p.price).toLocaleString('ru-RU')+'₽</span>';
+    h+='<div class="pc" data-id="'+p.id+'">'+img+'<div class="pcb"><div class="pcn">'+nm+'</div>'+(p.latin?'<div class="pcl">'+p.latin+'</div>':'')+'<div class="tags">'+tgs+'</div></div></div>';
+  }
+  grid.innerHTML=h;
+  grid.querySelectorAll('.pc').forEach(function(c){c.onclick=function(){openD(c.dataset.id);};});
+}
+function openD(id){
+  var p=null;for(var i=0;i<plants.length;i++){if(plants[i].id===id){p=plants[i];break;}}
+  if(!p)return;
+  dpi=0;renderD(p);document.getElementById('ovD').classList.add('open');
+}
+function renderD(p){
+  var ph=p.photos||[],gal='';
+  if(ph.length){
+    var dots='';for(var i=0;i<ph.length;i++)dots+='<div class="dot'+(i===dpi?' active':'')+'"></div>';
+    var thumbs='';for(var i=0;i<ph.length;i++)thumbs+='<img class="th'+(i===dpi?' active':'')+'" src="'+ph[i]+'" data-i="'+i+'">';
+    gal='<div class="gw"><img class="gm" src="'+ph[dpi]+'">'
+      +(ph.length>1?'<button class="gnav p" id="gp">‹</button><button class="gnav n" id="gn">›</button><div class="gdots">'+dots+'</div>':'')
+      +'</div>'+(ph.length>1?'<div class="tr">'+thumbs+'</div>':'');
+  }else{
+    gal='<div class="gne">'+cicon(p.cat)+'</div>';
+  }
+  var tags='<span class="dtag tg">'+clabel(p.cat)+'</span>';
+  if(p.zone)tags+='<span class="dtag tz">❄️ '+p.zone+'</span>';
+  if(p.qty)tags+='<span class="dtag tq">Кол-во: '+p.qty+' шт.</span>';
+  if(p.price)tags+='<span class="dtag tprice">💰 '+p.price.toLocaleString('ru-RU')+' ₽/шт. · '+((p.qty||1)*p.price).toLocaleString('ru-RU')+' ₽</span>';
+  var secs='';
+  if(p.desc)secs+='<div class="sec"><h3>Описание</h3><p>'+p.desc+'</p></div>';
+  if(p.care)secs+='<div class="sec"><h3>🪴 Уход</h3><p>'+p.care+'</p></div>';
+  if(p.feed)secs+='<div class="sec"><h3>🌾 Подкормка</h3><p>'+p.feed+'</p></div>';
+  var nm=(p.name||'—')+(p.sort?' <span style="font-weight:500;font-size:.95rem;color:var(--mu)">'+p.sort+'</span>':'');
+  document.getElementById('dc').innerHTML=gal
+    +'<div class="db"><div class="dn">'+nm+'</div>'+(p.latin?'<div class="dl">'+p.latin+'</div>':'')
+    +'<div class="dtags">'+tags+'</div>'+secs
+    +'<div class="br"><button class="btn be" id="eb">✏️ Изменить</button><button class="btn bcopy" id="cpb">📋 Копия</button><button class="btn bd2" id="db2">🗑</button><button class="btn bc" id="cb2">✕</button></div></div>';
+  if(ph.length>1){
+    document.getElementById('gp').onclick=function(){dpi=(dpi-1+ph.length)%ph.length;renderD(p);};
+    document.getElementById('gn').onclick=function(){dpi=(dpi+1)%ph.length;renderD(p);};
+    document.querySelectorAll('.th').forEach(function(t){t.onclick=function(){dpi=+t.dataset.i;renderD(p);};});
+  }
+  document.getElementById('eb').onclick=function(){closeD();openF(p.id);};
+  document.getElementById('cpb').onclick=function(){closeD();openFCopy(p.id);};
+  document.getElementById('db2').onclick=function(){pdel=p.id;closeD();document.getElementById('ovC').classList.add('open');};
+  document.getElementById('cb2').onclick=closeD;
+}
+function closeD(){document.getElementById('ovD').classList.remove('open');}
+function renderFP(){
+  var h='';
+  for(var i=0;i<fps.length;i++){
+    h+='<div class="pi'+(i===0?' mp':'')+'"><img src="'+fps[i]+'">'
+      +(i===0?'<span class="pmb">★</span>':'<button class="psm" data-i="'+i+'">★</button>')
+      +'<button class="pr" data-i="'+i+'">✕</button></div>';
+  }
+  document.getElementById('pg').innerHTML=h;
+  document.querySelectorAll('.pr').forEach(function(b){b.onclick=function(e){e.stopPropagation();fps.splice(+b.dataset.i,1);renderFP();};});
+  document.querySelectorAll('.psm').forEach(function(b){b.onclick=function(e){e.stopPropagation();var i=+b.dataset.i;var x=fps.splice(i,1)[0];fps.unshift(x);renderFP();};});
+}
+function fillForm(p,noPhotos){
+  buildCatSel();
+  document.getElementById('fN').value=p.name||'';
+  document.getElementById('fS').value=p.sort||'';
+  document.getElementById('fL').value=p.latin||'';
+  document.getElementById('fC').value=p.cat||'deciduous';
+  document.getElementById('fQ').value=p.qty||'';
+  document.getElementById('fP').value=p.price||'';
+  document.getElementById('fZ').value=p.zone||'';
+  document.getElementById('fD').value=p.desc||'';
+  document.getElementById('fCa').value=p.care||'';
+  document.getElementById('fFd').value=p.feed||'';
+  fps=noPhotos?[]:[].concat(p.photos||[]);
+  renderFP();
+  document.getElementById('aiInfo').style.display='none';
+  document.getElementById('ovF').classList.add('open');
+}
+function openF(id){
+  eid=id||null;
+  document.getElementById('ft').textContent=id?'✏️ Редактировать':'🌱 Новое растение';
+  if(id){
+    var p=null;for(var i=0;i<plants.length;i++){if(plants[i].id===id){p=plants[i];break;}}
+    fillForm(p,false);
+  }else{
+    fillForm({},true);
+  }
+}
+function openFCopy(id){
+  eid=null;
+  document.getElementById('ft').textContent='📋 Копия';
+  var p=null;for(var i=0;i<plants.length;i++){if(plants[i].id===id){p=plants[i];break;}}
+  fillForm(p,true);
+}
+function closeF(){document.getElementById('ovF').classList.remove('open');}
+
+function compressImage(file,maxKb,q){
+  return new Promise(function(res){
+    var r=new FileReader();
+    r.onload=function(ev){
+      var img=new Image();
+      img.onload=function(){
+        var mp=1600,w=img.width,h=img.height;
+        if(w>mp||h>mp){var s=Math.min(mp/w,mp/h);w=Math.round(w*s);h=Math.round(h*s);}
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        var qt=q,data=cv.toDataURL('image/jpeg',qt);
+        while(data.length*0.75>maxKb*1024&&qt>0.3){qt-=0.05;data=cv.toDataURL('image/jpeg',qt);}
+        res(data);
+      };
+      img.src=ev.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+function processFiles(files,cb){
+  var big=files.filter(function(f){return f.size>300*1024;});
+  var dc=big.length&&confirm(big.length+' фото > 300 КБ.\nOK — сжать. Отмена — как есть.');
+  var da=[];
+  function nx(i){
+    if(i>=files.length){cb(da);return;}
+    if(dc&&files[i].size>300*1024){
+      compressImage(files[i],300,0.85).then(function(d){da.push(d);nx(i+1);});
+    }else{
+      var r=new FileReader();
+      r.onload=function(ev){da.push(ev.target.result);nx(i+1);};
+      r.readAsDataURL(files[i]);
+    }
+  }
+  nx(0);
+}
+function identifyPlant(b64data){
+  var el=document.getElementById('aiInfo');
+  if(!el)return;
+  el.style.display='block';
+  el.textContent='🔍 Определяю растение по фото...';
+  var b64=b64data.split(',')[1],mime=b64data.split(';')[0].split(':')[1]||'image/jpeg';
+  fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:[
+      {type:'image',source:{type:'base64',media_type:mime,data:b64}},
+      {type:'text',text:'Определи растение на фото. Ответь ТОЛЬКО валидным JSON без markdown:\n{"name":"русское название","latin":"латинское название","cat":"одно из evergreen deciduous shrubs flowers veggies herbs fruittree fruitbush","desc":"описание","care":"уход","feed":"подкормка","zone":"зона зимостойкости"}\nЕсли не определено: {"name":"","latin":"","cat":"","desc":"","care":"","feed":"","zone":""}'}
+    ]}]})
+  }).then(function(r){return r.json();}).then(function(j){
+    var t='';
+    if(j.content)for(var i=0;i<j.content.length;i++){if(j.content[i].text)t+=j.content[i].text;}
+    var pl=null,m=t.match(/\{[\s\S]*\}/);
+    if(m){try{pl=JSON.parse(m[0]);}catch(ex){pl=null;}}
+    if(pl&&pl.name){
+      el.innerHTML='✅ <strong>'+pl.name+'</strong>'+(pl.latin?' <em>('+pl.latin+')</em>':'')
+        +'<br><button id="applyAI" style="margin-top:8px;padding:6px 16px;background:#2d6a4f;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600">✔ Применить</button>'
+        +' <button id="skipAI" style="padding:6px 16px;background:#f1f5f9;border:none;border-radius:8px;cursor:pointer;font-size:.85rem">Пропустить</button>';
+      document.getElementById('applyAI').onclick=function(){
+        if(pl.name)document.getElementById('fN').value=pl.name;
+        if(pl.latin)document.getElementById('fL').value=pl.latin;
+        var ok=false;for(var i=0;i<CATS.length;i++){if(CATS[i].id===pl.cat){ok=true;break;}}
+        if(ok)document.getElementById('fC').value=pl.cat;
+        if(pl.desc)document.getElementById('fD').value=pl.desc;
+        if(pl.care)document.getElementById('fCa').value=pl.care;
+        if(pl.feed)document.getElementById('fFd').value=pl.feed;
+        if(pl.zone)document.getElementById('fZ').value=pl.zone;
+        el.style.display='none';
+      };
+      document.getElementById('skipAI').onclick=function(){el.style.display='none';};
+    }else{
+      el.textContent='⚠️ Не удалось определить.';
+      setTimeout(function(){el.style.display='none';},3000);
+    }
+  }).catch(function(e){
+    el.innerHTML='⚠️ Определение работает только онлайн.<br><small>Введите название вручную.</small>';
+    setTimeout(function(){el.style.display='none';},5000);
+  });
+}
+
+/* ── FORM EVENTS ── */
+document.getElementById('addBtn').onclick=function(){openF(null);};
+document.getElementById('addPhotoBtn').onclick=function(){document.getElementById('fi').click();};
+document.getElementById('takePhotoBtn').onclick=function(){document.getElementById('fiCamera').click();};
+document.getElementById('fi').onchange=function(){
+  var files=Array.from(this.files);if(!files.length)return;
+  var ne=!document.getElementById('fN').value.trim();
+  processFiles(files,function(da){da.forEach(function(d){fps.push(d);});renderFP();if(ne&&da.length>0)identifyPlant(da[0]);});
+  this.value='';
+};
+document.getElementById('fiCamera').onchange=function(){
+  var files=Array.from(this.files);if(!files.length)return;
+  var ne=!document.getElementById('fN').value.trim();
+  processFiles(files,function(da){da.forEach(function(d){fps.push(d);});renderFP();if(ne&&da.length>0)identifyPlant(da[0]);});
+  this.value='';
+};
+document.getElementById('sv').onclick=function(){
+  var name=document.getElementById('fN').value.trim();
+  if(!name){alert('Введите название');return;}
+  var pl={
+    id:eid||uid(),name:name,
+    sort:document.getElementById('fS').value.trim(),
+    latin:document.getElementById('fL').value.trim(),
+    cat:document.getElementById('fC').value,
+    qty:parseInt(document.getElementById('fQ').value)||1,
+    price:parseFloat(document.getElementById('fP').value)||0,
+    zone:document.getElementById('fZ').value,
+    desc:document.getElementById('fD').value.trim(),
+    care:document.getElementById('fCa').value.trim(),
+    feed:document.getElementById('fFd').value.trim(),
+    photos:fps.slice()
+  };
+  if(eid){for(var i=0;i<plants.length;i++){if(plants[i].id===eid){plants[i]=pl;break;}}}
+  else plants.push(pl);
+  save();closeF();buildNav();render();updateTotalCost();
+};
+document.getElementById('cx').onclick=closeF;
+document.getElementById('exportBtn').onclick=exportData;
+document.getElementById('importFile').onchange=function(){if(this.files[0])importData(this.files[0]);this.value='';};
+document.getElementById('cNo').onclick=function(){document.getElementById('ovC').classList.remove('open');};
+document.getElementById('cYes').onclick=function(){
+  plants=plants.filter(function(p){return p.id!==pdel;});
+  save();document.getElementById('ovC').classList.remove('open');buildNav();render();updateTotalCost();
+};
+document.getElementById('searchBar').oninput=function(e){q=e.target.value.toLowerCase().trim();render();};
+document.getElementById('sortBtn').onclick=function(){sortAZ=!sortAZ;this.textContent=sortAZ?'А→Я':'Я→А';render();};
+document.getElementById('ovD').onclick=function(e){if(e.target===this)closeD();};
+document.getElementById('ovF').onclick=function(e){if(e.target===this)closeF();};
+document.getElementById('ovMarker').onclick=function(e){if(e.target===this)this.classList.remove('open');};
+
+/* ── CALENDAR ── */
+function buildCalendar(){
+  var h='';
+  for(var i=0;i<SEASONS.length;i++)
+    h+='<div class="stab'+(i===calSeason?' active':'')+'" data-i="'+i+'"><span>'+SEASONS[i].icon+'</span>'+SEASONS[i].label+'</div>';
+  document.getElementById('calStabs').innerHTML=h;
+  document.querySelectorAll('.stab').forEach(function(t){
+    t.onclick=function(){calSeason=+t.dataset.i;calMonth=SEASONS[calSeason].months[0];buildCalendar();};
+  });
+  var ms=SEASONS[calSeason].months,mh='';
+  for(var i=0;i<ms.length;i++)mh+='<button class="mbtn'+(ms[i]===calMonth?' active':'')+'" data-m="'+ms[i]+'">'+MONTHS[ms[i]]+'</button>';
+  document.getElementById('calMstrip').innerHTML=mh;
+  document.querySelectorAll('.mbtn').forEach(function(b){b.onclick=function(){calMonth=+b.dataset.m;buildCalendar();};});
+  var s=SEASONS[calSeason];
+  var tasks=CAL_TASKS.filter(function(t){return t.months.indexOf(calMonth)>=0;});
+  var st=CAL_TASKS.filter(function(t){return t.season===s.id;}),done=0;
+  for(var i=0;i<st.length;i++){if(calDone[st[i].id])done++;}
+  var pct=st.length?Math.round(done/st.length*100):0;
+  var ch='<div class="sbanner '+s.cls+'"><div class="sbanner-icon">'+s.icon+'</div><div class="sbanner-text"><h2>'+s.label+'</h2><p>'+s.desc+'</p></div></div>';
+  ch+='<div class="progress-wrap"><div class="progress-title">Выполнено: '+done+' из '+st.length+'</div><div class="progress-bar-bg"><div class="progress-bar" style="width:'+pct+'%"></div></div><div class="progress-label">'+pct+'%</div></div>';
+  if(!tasks.length){
+    ch+='<div style="text-align:center;padding:40px;color:var(--mu)">🌿 Плановых задач нет</div>';
+  }else{
+    var bt={};
+    for(var i=0;i<tasks.length;i++){if(!bt[tasks[i].type])bt[tasks[i].type]=[];bt[tasks[i].type].push(tasks[i]);}
+    var types=['water','feed','prune','cover','plant'];
+    for(var ti=0;ti<types.length;ti++){
+      var tp=types[ti];
+      if(!bt[tp])continue;
+      var m=TYPE_META[tp];
+      ch+='<div class="task-group"><div class="tg-title"><span>'+m.icon+'</span>'+m.label+'</div>';
+      for(var i=0;i<bt[tp].length;i++){
+        var t=bt[tp][i];
+        var id=!!calDone[t.id];
+        var pri=t.priority==='high'?'Важно':t.priority==='med'?'Плановое':'Позже';
+        var pc=t.priority==='high'?'high':t.priority==='med'?'med':'low';
+        var pl='';for(var j=0;j<t.plants.length;j++)pl+='<span class="task-plant">'+t.plants[j]+'</span>';
+        ch+='<div class="task-card'+(id?' done':'')+'">'
+          +'<div class="task-check'+(id?' checked':'')+'" data-id="'+t.id+'">'+(id?'✓':'')+'</div>'
+          +'<div class="task-body"><div class="task-name">'+t.name+'<span class="badge '+pc+'">'+pri+'</span></div>'
+          +'<div class="task-sub">'+t.sub+'</div><div class="task-plants">'+pl+'</div></div></div>';
+      }
+      ch+='</div>';
+    }
+  }
+  document.getElementById('calContent').innerHTML=ch;
+  document.querySelectorAll('.task-check').forEach(function(c){
+    c.onclick=function(){calDone[c.dataset.id]=!calDone[c.dataset.id];buildCalendar();};
+  });
+}
+
+/* ── MAP ── */
+function loadMapImage(src,cb){
+  var img=new Image();img.onload=function(){mapImg=img;if(cb)cb();};img.src=src;
+}
+function getMarkerSize(){
+  var el=document.getElementById('markerSize');
+  return el?parseInt(el.value)||16:16;
+}
+function drawMap(){
+  var canvas=document.getElementById('mapCanvas');
+  var container=document.getElementById('mapContainer');
+  var noPhoto=document.getElementById('mapNoPhoto');
+  if(!canvas||!container)return;
+  if(!mapPhoto){
+    canvas.style.display='none';
+    if(noPhoto)noPhoto.style.display='';
+    return;
+  }
+  canvas.style.display='block';
+  if(noPhoto)noPhoto.style.display='none';
+  var dpr=window.devicePixelRatio||1;
+  var W=container.clientWidth,H=container.clientHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+  var ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    if(!mapImg)return;
+    var iw=mapImg.naturalWidth,ih=mapImg.naturalHeight;
+    var scale=Math.min(W/iw,H/ih);
+    var dw=iw*scale,dh=ih*scale;
+    var dx=(W-dw)/2,dy=(H-dh)/2;
+    ctx.drawImage(mapImg,dx,dy,dw,dh);
+    var ms=getMarkerSize();
+    for(var i=0;i<mapMarkers.length;i++){
+      var mk=mapMarkers[i];
+      var px=dx+mk.rx*dw,py=dy+mk.ry*dh;
+      var p=null;for(var j=0;j<plants.length;j++){if(plants[j].id===mk.plantId){p=plants[j];break;}}
+      var icon=p?cicon(p.cat):'📍';
+      var nm=p?(p.name+(p.sort?' '+p.sort:'')):'?';
+      ctx.beginPath();ctx.arc(px,py,ms+2,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,0.25)';ctx.fill();
+      ctx.beginPath();ctx.arc(px,py,ms,0,Math.PI*2);
+      ctx.fillStyle=mk.id===activeMarkerId?'#f77f00':'#2d6a4f';
+      ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,Math.round(ms/8));ctx.stroke();
+      ctx.font=Math.round(ms*0.75)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(icon,px,py);
+      if(ms>=10){
+        var lfs=Math.round(ms*0.6);
+        ctx.font='bold '+lfs+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
+        var lw=ctx.measureText(nm).width+6;
+        ctx.fillStyle='rgba(0,0,0,0.65)';ctx.fillRect(px-lw/2,py+ms+2,lw,lfs+4);
+        ctx.fillStyle='#fff';ctx.fillText(nm,px,py+ms+4);
+      }
+    }
+    var usedCats={};
+    for(var i=0;i<mapMarkers.length;i++){
+      var p2=null;for(var j=0;j<plants.length;j++){if(plants[j].id===mapMarkers[i].plantId){p2=plants[j];break;}}
+      if(p2)usedCats[p2.cat]=true;
+    }
+    var lh='';
+    for(var i=0;i<CATS.length;i++){if(usedCats[CATS[i].id])lh+='<div class="legend-item">'+CATS[i].icon+' '+CATS[i].label+'</div>';}
+    document.getElementById('mapLegend').innerHTML=lh||'<span style="font-size:.75rem;color:var(--mu)">Разместите растения на схеме</span>';
+  }
+  if(mapImg)draw();else loadMapImage(mapPhoto,function(){draw();});
+}
+function getLogicalPos(e){
+  var canvas=document.getElementById('mapCanvas');
+  var rect=canvas.getBoundingClientRect();
+  return{x:e.clientX-rect.left,y:e.clientY-rect.top};
+}
+function getMapLayout(){
+  var container=document.getElementById('mapContainer');
+  var W=container.clientWidth,H=container.clientHeight;
+  var iw=mapImg.naturalWidth,ih=mapImg.naturalHeight;
+  var scale=Math.min(W/iw,H/ih);
+  var dw=iw*scale,dh=ih*scale;
+  var dx=(W-dw)/2,dy=(H-dh)/2;
+  return{dx:dx,dy:dy,dw:dw,dh:dh};
+}
+function getRatioFromPos(lx,ly){
+  var l=getMapLayout();
+  return{rx:(lx-l.dx)/l.dw,ry:(ly-l.dy)/l.dh};
+}
+function markerAtPos(lx,ly){
+  if(!mapImg)return null;
+  var l=getMapLayout();
+  var ms=getMarkerSize()+6;
+  for(var i=mapMarkers.length-1;i>=0;i--){
+    var mk=mapMarkers[i];
+    var px=l.dx+mk.rx*l.dw,py=l.dy+mk.ry*l.dh;
+    if(Math.sqrt((lx-px)*(lx-px)+(ly-py)*(ly-py))<ms)return mk;
+  }
+  return null;
+}
+function onMapMouseDown(e){
+  if(!mapImg)return;
+  var pos=getLogicalPos(e);
+  var hit=markerAtPos(pos.x,pos.y);
+  if(hit){
+    dragMk=hit;isDragging=false;
+    var l=getMapLayout();
+    dragOffX=pos.x-(l.dx+hit.rx*l.dw);
+    dragOffY=pos.y-(l.dy+hit.ry*l.dh);
+    e.preventDefault();
+  }
+}
+function onMapMouseMove(e){
+  if(!dragMk||!mapImg)return;
+  isDragging=true;hidePopup();
+  var pos=getLogicalPos(e);
+  var r=getRatioFromPos(pos.x-dragOffX,pos.y-dragOffY);
+  dragMk.rx=Math.min(Math.max(r.rx,0),1);
+  dragMk.ry=Math.min(Math.max(r.ry,0),1);
+  drawMap();
+}
+function onMapMouseUp(){
+  if(dragMk&&isDragging)saveMap();
+  isDragging=false;dragMk=null;
+}
+function onMapTouchStart(e){
+  if(!mapImg||e.touches.length!==1)return;
+  var t=e.touches[0];
+  var rect=document.getElementById('mapCanvas').getBoundingClientRect();
+  var pos={x:t.clientX-rect.left,y:t.clientY-rect.top};
+  var hit=markerAtPos(pos.x,pos.y);
+  if(hit){
+    dragMk=hit;isDragging=false;
+    var l=getMapLayout();
+    dragOffX=pos.x-(l.dx+hit.rx*l.dw);
+    dragOffY=pos.y-(l.dy+hit.ry*l.dh);
+  }
+}
+function onMapTouchMove(e){
+  if(!dragMk||!mapImg||e.touches.length!==1)return;
+  isDragging=true;hidePopup();
+  e.preventDefault();
+  var t=e.touches[0];
+  var rect=document.getElementById('mapCanvas').getBoundingClientRect();
+  var r=getRatioFromPos(t.clientX-rect.left-dragOffX,t.clientY-rect.top-dragOffY);
+  dragMk.rx=Math.min(Math.max(r.rx,0),1);
+  dragMk.ry=Math.min(Math.max(r.ry,0),1);
+  drawMap();
+}
+function handleMapTap(e){
+  e.preventDefault();
+  if(!mapImg)return;
+  var pos=getLogicalPos(e);
+  var hit=markerAtPos(pos.x,pos.y);
+  if(hit){showMapPopup(hit,pos.x,pos.y);return;}
+  hidePopup();
+  if(!mapEditMode)return;
+  var r=getRatioFromPos(pos.x,pos.y);
+  if(r.rx<0||r.rx>1||r.ry<0||r.ry>1)return;
+  pendingMarkerPos=r;
+  openMarkerSelect();
+}
+function handleMapTouchEnd(e){
+  if(isDragging){isDragging=false;dragMk=null;return;}
+  if(e.changedTouches&&e.changedTouches.length>0){
+    var t=e.changedTouches[0];
+    handleMapTap({preventDefault:function(){},clientX:t.clientX,clientY:t.clientY});
+  }
+}
+function showMapPopup(mk,px,py){
+  activeMarkerId=mk.id;drawMap();
+  var delBtn=document.getElementById('btnClearMarkers');
+  if(delBtn){delBtn.style.display='';delBtn.dataset.mid=mk.id;}
+  var p=null;for(var i=0;i<plants.length;i++){if(plants[i].id===mk.plantId){p=plants[i];break;}}
+  var popup=document.getElementById('mapPopup');
+  var nm=p?(p.name+(p.sort?' '+p.sort:'')):'Неизвестное растение';
+  var lat=p&&p.latin?'<div class="map-popup-latin">'+p.latin+'</div>':'';
+  popup.innerHTML='<div class="map-popup-name">'+cicon(p?p.cat:'')+' '+nm+'</div>'+lat
+    +'<div class="map-popup-btns">'
+    +'<button class="map-popup-btn map-popup-open" id="ppOpen">Открыть карточку</button>'
+    +'<button class="map-popup-btn map-popup-del" id="ppDel">Удалить метку</button>'
+    +'</div>';
+  var container=document.getElementById('mapContainer');
+  var rect=container.getBoundingClientRect();
+  var canvas=document.getElementById('mapCanvas');
+  var sx=rect.width/canvas.width,sy=rect.height/canvas.height;
+  var left=px*sx,top=py*sy;
+  if(left+200>rect.width)left=left-210;
+  if(top+90>rect.height)top=top-100;
+  popup.style.left=Math.max(0,left+20)+'px';
+  popup.style.top=Math.max(0,top-10)+'px';
+  popup.style.display='block';
+  document.getElementById('ppOpen').onclick=function(){hidePopup();if(p)openD(p.id);};
+  document.getElementById('ppDel').onclick=function(){
+    mapMarkers=mapMarkers.filter(function(m){return m.id!==mk.id;});
+    saveMap();hidePopup();drawMap();
+  };
+}
+function hidePopup(){
+  activeMarkerId=null;
+  document.getElementById('mapPopup').style.display='none';
+  var delBtn=document.getElementById('btnClearMarkers');
+  if(delBtn){delBtn.style.display='none';delBtn.dataset.mid='';}
+}
+function openMarkerSelect(){
+  var list=document.getElementById('markerSelList');
+  var sorted=plants.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ru');});
+  var h='';
+  for(var i=0;i<sorted.length;i++){
+    var p=sorted[i];
+    h+='<div class="msl-item" data-id="'+p.id+'">'
+      +'<div class="msl-icon">'+cicon(p.cat)+'</div>'
+      +'<div><div class="msl-name">'+p.name+(p.sort?' '+p.sort:'')+'</div>'
+      +'<div class="msl-sub">'+clabel(p.cat)+(p.latin?' · '+p.latin:'')+'</div></div></div>';
+  }
+  list.innerHTML=h;
+  list.querySelectorAll('.msl-item').forEach(function(item){
+    item.onclick=function(){
+      mapMarkers.push({id:uid(),plantId:item.dataset.id,rx:pendingMarkerPos.rx,ry:pendingMarkerPos.ry});
+      saveMap();
+      document.getElementById('ovMarker').classList.remove('open');
+      drawMap();
+    };
+  });
+  document.getElementById('ovMarker').classList.add('open');
+}
+
+/* ── MAP EVENTS ── */
+var mc=document.getElementById('mapCanvas');
+if(mc){
+  mc.addEventListener('click',handleMapTap);
+  mc.addEventListener('mousedown',onMapMouseDown);
+  mc.addEventListener('mousemove',onMapMouseMove);
+  mc.addEventListener('mouseup',onMapMouseUp);
+  mc.addEventListener('touchstart',onMapTouchStart,{passive:true});
+  mc.addEventListener('touchmove',onMapTouchMove,{passive:false});
+  mc.addEventListener('touchend',handleMapTouchEnd);
+}
+document.getElementById('markerSize').oninput=function(){drawMap();};
+document.getElementById('btnClearMarkers').onclick=function(){
+  var mid=this.dataset.mid;
+  if(mid){
+    mapMarkers=mapMarkers.filter(function(m){return m.id!==mid;});
+    saveMap();hidePopup();drawMap();
+  }
+};
+document.getElementById('btnEditMode').onclick=function(){
+  mapEditMode=!mapEditMode;
+  this.classList.toggle('active',mapEditMode);
+  this.textContent=mapEditMode?'✏️ Режим размещения':'✏️ Разместить';
+  document.getElementById('mapHint').style.display=mapEditMode?'':'none';
+  if(mc)mc.style.cursor=mapEditMode?'crosshair':'default';
+  hidePopup();
+};
+document.getElementById('btnLoadPhoto').onclick=function(){document.getElementById('mapFileInput').click();};
+document.getElementById('btnUploadFirst').onclick=function(){document.getElementById('mapFileInput').click();};
+document.getElementById('mapFileInput').onchange=function(){
+  var file=this.files[0];if(!file)return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    mapPhoto=ev.target.result;mapImg=null;
+    saveMapPhoto(mapPhoto,function(){saveMap();});
+    var noPhoto=document.getElementById('mapNoPhoto');
+    if(noPhoto)noPhoto.style.display='none';
+    if(mc)mc.style.display='block';
+    loadMapImage(mapPhoto,function(){drawMap();});
+  };
+  r.readAsDataURL(file);this.value='';
+};
+window.addEventListener('resize',function(){
+  if(document.getElementById('pageMap').classList.contains('active'))drawMap();
+});
+
+/* ── INIT ── */
+buildNav();render();updateTotalCost();
+loadMapPhoto(function(photo){
+  if(photo){mapPhoto=photo;loadMapImage(photo,null);}
+});
+
+};
+</script>
+</body>
+</html>
